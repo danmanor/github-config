@@ -69,6 +69,12 @@ variable "branch_protection" {
   default     = true
 }
 
+variable "required_linear_history" {
+  description = "Require a linear history on the protected branch, which blocks merge commits. Only has an effect when branch_protection is enabled."
+  type        = bool
+  default     = true
+}
+
 variable "lock_branch" {
   description = "Make the protected branch read-only, blocking all pushes. Intended for repositories that have been merged into another repo and are pending archival."
   type        = bool

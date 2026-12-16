@@ -802,6 +802,12 @@ module "repo_osac_ai_skills" {
   # Documentation-only repository: requiring an up-to-date branch adds no
   # safety, as for enhancement-proposals.
   strict_required_status_checks = false
+  # Prow's tide merges with merge commits here: the tide configuration in
+  # openshift/release sets no merge_method for osac-project, and the merge bot
+  # merged enhancement-proposals with merge commits after that module gained
+  # this same setting. The live rule on osac-ai-skills has linear history off,
+  # and importing it must not start refusing tide's merges.
+  required_linear_history = false
   ruleset_bypass_team_ids = [
     github_team.all["managers"].id,
     github_team.all["ci-duty"].id,
@@ -820,6 +826,11 @@ import {
 import {
   to = module.repo_osac_ai_skills.github_repository_collaborators.repo_collaborators
   id = "osac-ai-skills"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_branch_protection.repo_protection[0]
+  id = "osac-ai-skills:main"
 }
 
 import {

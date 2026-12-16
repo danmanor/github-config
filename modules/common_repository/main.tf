@@ -77,7 +77,7 @@ resource "github_branch_protection" "repo_protection" {
   repository_id = var.name
   pattern       = "main"
 
-  required_linear_history         = true
+  required_linear_history         = var.required_linear_history
   allows_deletions                = false
   allows_force_pushes             = false
   enforce_admins                  = false
